@@ -1,6 +1,6 @@
 const API = window.location.hostname === "127.0.0.1" || window.location.hostname === "localhost"
   ? "http://127.0.0.1:8000"
-  : "https://YOUR-APP-NAME.onrender.com"; // 👈 replace with your Render URL
+  : "https://task-manager-api-8yp3.onrender.com"; // 👈 replace with your Render URL
 
 let allTasks = [];
 let currentFilter = "all";
