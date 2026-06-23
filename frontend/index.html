@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Task Manager</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Hero Banner -->
+  <div class="hero">
+    <h1 class="hero-title">✅ Task <span>Manager</span></h1>
+    <p class="hero-subtitle">Stay organised. Get things done.</p>
+  </div>
+
+  <!-- Stats Strip -->
+  <div class="stats-strip">
+    <div class="stat-card total">
+      <div class="num" id="stat-total">0</div>
+      <div class="label">Total</div>
+    </div>
+    <div class="stat-card done">
+      <div class="num" id="stat-done">0</div>
+      <div class="label">Completed</div>
+    </div>
+    <div class="stat-card pending">
+      <div class="num" id="stat-pending">0</div>
+      <div class="label">Pending</div>
+    </div>
+  </div>
+
+  <div class="container">
+
+    <!-- Add Task Form -->
+    <section class="card form-card">
+      <h2>➕ New Task</h2>
+      <form id="task-form">
+        <div class="form-row">
+          <input type="text" id="title" placeholder="What needs to be done? *" maxlength="100" required />
+          <select id="priority">
+            <option value="low">🟢 Low</option>
+            <option value="medium" selected>🟡 Medium</option>
+            <option value="high">🔴 High</option>
+          </select>
+        </div>
+        <textarea id="description" placeholder="Add a description (optional)…" maxlength="500" rows="2"></textarea>
+        <button type="submit" class="btn btn-primary">Add Task</button>
+      </form>
+    </section>
+
+    <!-- Filter Bar -->
+    <div class="filter-bar">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="pending">Pending</button>
+      <button class="filter-btn" data-filter="completed">Completed</button>
+      <button class="filter-btn" data-filter="high">🔴 High Priority</button>
+    </div>
+
+    <!-- Task List -->
+    <section id="task-list">
+      <div class="loading" id="loading">Loading tasks…</div>
+    </section>
+
+  </div>
+
+  <!-- Edit Modal -->
+  <div class="modal-overlay" id="modal" style="display:none">
+    <div class="modal card">
+      <h2>✏️ Edit Task</h2>
+      <form id="edit-form">
+        <input type="hidden" id="edit-id" />
+        <input type="text" id="edit-title" placeholder="Task title *" maxlength="100" required />
+        <select id="edit-priority">
+          <option value="low">🟢 Low</option>
+          <option value="medium">🟡 Medium</option>
+          <option value="high">🔴 High</option>
+        </select>
+        <textarea id="edit-description" placeholder="Description" maxlength="500" rows="3"></textarea>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
